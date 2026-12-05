@@ -1,4 +1,6 @@
-# Detektor Emosi | IBM Watson NLP dan Flask
+# Final project
+
+## Detektor Emosi | IBM Watson NLP dan Flask
 
 Proyek akhir ini menganalisis teks berbahasa Inggris melalui layanan IBM Watson NLP EmotionPredict. Aplikasi menampilkan skor `anger`, `disgust`, `fear`, `joy`, dan `sadness`, lalu menentukan emosi dengan skor tertinggi.
 
@@ -21,7 +23,7 @@ python -m unittest -v
 python -m pylint server.py
 ```
 
-Unit test memakai respons simulasi Watson untuk memeriksa kelima emosi, format skor, dan penanganan kesalahan. Tangkapan layar pengumpulan diambil dari aplikasi Flask yang berjalan lokal, dengan mode demo ditandai pada antarmuka. Endpoint Watson kursus tidak dapat dijangkau dari lingkungan pengujian ini.
+Unit test memakai respons simulasi Watson untuk memeriksa kelima emosi, format skor, dan penanganan kesalahan. Tangkapan layar pengumpulan diambil dari Flask yang berjalan lokal. Tangkapan layar prediksi menandai mode demo, dan pengujian input kosong memakai server standar. Endpoint Watson kursus tidak dapat dijangkau dari lingkungan pengujian ini.
 
 - [Jawaban lengkap untuk pengumpulan](JAWABAN.md)
 - [Bukti keluaran terminal dan tangkapan layar](evidence/)

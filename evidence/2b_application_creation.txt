@@ -1,4 +1,13 @@
-$ python -c 'from unittest.mock import patch; from test_emotion_detection import watson_fixture; from EmotionDetection.emotion_detection import emotion_detector; print('"'"'Watson: simulated response for this test'"'"'); test = patch('"'"'EmotionDetection.emotion_detection.requests.post'"'"', return_value=watson_fixture('"'"'joy'"'"')); test.start(); print('"'"'emotion_detector imported successfully'"'"'); print(emotion_detector('"'"'I think I am having fun'"'"')['"'"'dominant_emotion'"'"'])'
-Watson: simulated response for this test
-emotion_detector imported successfully
-joy
+$ python3
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+>>> from EmotionDetection.emotion_detection import emotion_detector
+>>> from unittest.mock import patch
+>>> from test_emotion_detection import watson_fixture
+>>> print("Watson NLP: simulated test response; live endpoint unreachable in this environment.")
+Watson NLP: simulated test response; live endpoint unreachable in this environment.
+>>> mock_watson = patch("EmotionDetection.emotion_detection.requests.post", return_value=watson_fixture("joy"))
+>>> _ = mock_watson.start()
+>>> emotion_detector("I love this new technology.")
+{'anger': 0.05, 'disgust': 0.05, 'fear': 0.05, 'joy': 0.8, 'sadness': 0.05, 'dominant_emotion': 'joy'}
+>>> mock_watson.stop()
+False

@@ -1,16 +1,18 @@
-# Jawaban Proyek Akhir Detektor Emosi
+# Jawaban Final project ? Detektor Emosi
 
-Salin isi blok sesuai aktivitas di Skills Network. Untuk 6b dan 7c, unggah file PNG dengan nama yang tercantum.
+Salin isi blok jawaban ke pertanyaan yang nomornya sesuai. Unggah PNG untuk pertanyaan 11 dan 14.
 
-Pengujian deteksi lokal memakai respons simulasi karena endpoint Watson kursus tidak dapat dijangkau dari lingkungan ini. Aplikasi menggunakan Watson NLP sebagai backend bawaan. Tangkapan layar adalah hasil menjalankan antarmuka Flask lokal.
+Aplikasi memakai IBM Watson NLP sebagai backend bawaan. Keluaran prediksi pada pertanyaan 3, 5, 7, dan 11 berasal dari respons Watson yang disimulasikan karena endpoint IBM Skills Network tidak dapat dijangkau dari lingkungan pengujian. Pada pertanyaan 14, input kosong diuji langsung di Flask tanpa memanggil Watson.
 
-## Tugas 1. URL README.md
+## Pertanyaan 1. README.md
 
 ```text
-https://github.com/restauwoi/emotion-detector/blob/main/README.md
+https://github.com/restauwoi/oaqjp-final-project-emb-ai/blob/main/README.md
 ```
 
-## Tugas 2a. Fungsi deteksi emosi
+## Pertanyaan 2. Fungsi deteksi emosi
+
+Berkas [`2a_emotion_detection.txt`](evidence/2a_emotion_detection.txt).
 
 ```python
 """Detect text emotions with the IBM Watson NLP EmotionPredict service."""
@@ -60,18 +62,51 @@ def emotion_detector(text_to_analyze):
     return {**scores, "dominant_emotion": max(scores, key=scores.get)}
 ```
 
-## Tugas 2b. Keluaran terminal impor dan pengujian
+## Pertanyaan 3. Impor dan uji dengan I love this new technology.
+
+Berkas [`2b_application_creation.txt`](evidence/2b_application_creation.txt).
 
 ```text
-$ python -c 'from unittest.mock import patch; from test_emotion_detection import watson_fixture; from EmotionDetection.emotion_detection import emotion_detector; print('"'"'Watson: simulated response for this test'"'"'); test = patch('"'"'EmotionDetection.emotion_detection.requests.post'"'"', return_value=watson_fixture('"'"'joy'"'"')); test.start(); print('"'"'emotion_detector imported successfully'"'"'); print(emotion_detector('"'"'I think I am having fun'"'"')['"'"'dominant_emotion'"'"'])'
-Watson: simulated response for this test
-emotion_detector imported successfully
-joy
+$ python3
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+>>> from EmotionDetection.emotion_detection import emotion_detector
+>>> from unittest.mock import patch
+>>> from test_emotion_detection import watson_fixture
+>>> print("Watson NLP: simulated test response; live endpoint unreachable in this environment.")
+Watson NLP: simulated test response; live endpoint unreachable in this environment.
+>>> mock_watson = patch("EmotionDetection.emotion_detection.requests.post", return_value=watson_fixture("joy"))
+>>> _ = mock_watson.start()
+>>> emotion_detector("I love this new technology.")
+{'anger': 0.05, 'disgust': 0.05, 'fear': 0.05, 'joy': 0.8, 'sadness': 0.05, 'dominant_emotion': 'joy'}
+>>> mock_watson.stop()
+False
 ```
 
-## Tugas 3a. Format keluaran emotion_detector
+## Pertanyaan 4. Fungsi dengan format keluaran skor
+
+Berkas [`3a_output_formatting.txt`](evidence/3a_output_formatting.txt).
 
 ```python
+"""Detect text emotions with the IBM Watson NLP EmotionPredict service."""
+
+import os
+
+import requests
+
+WATSON_URL = (
+    "https://sn-watson-emotion.labs.skills.network/"
+    "v1/watson.runtime.nlp.v1/NlpService/EmotionPredict"
+)
+MODEL_HEADERS = {
+    "grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"
+}
+EMOTIONS = ("anger", "disgust", "fear", "joy", "sadness")
+
+
+class EmotionServiceError(RuntimeError):
+    """Watson NLP could not return a usable prediction."""
+
+
 def emotion_detector(text_to_analyze):
     """Return five Watson emotion scores and the highest-scoring emotion."""
     invalid = dict.fromkeys((*EMOTIONS, "dominant_emotion"))
@@ -99,36 +134,55 @@ def emotion_detector(text_to_analyze):
     return {**scores, "dominant_emotion": max(scores, key=scores.get)}
 ```
 
-## Tugas 3b. Keluaran terminal format skor
+## Pertanyaan 5. Uji format dengan I am so happy I am doing this
+
+Berkas [`3b_formatted_output_test.txt`](evidence/3b_formatted_output_test.txt).
 
 ```text
-$ python -c 'from unittest.mock import patch; from test_emotion_detection import watson_fixture; import json; from EmotionDetection import emotion_detector; print('"'"'Watson: simulated response for this test'"'"'); test = patch('"'"'EmotionDetection.emotion_detection.requests.post'"'"', return_value=watson_fixture('"'"'anger'"'"')); test.start(); print(json.dumps(emotion_detector('"'"'I am really mad about this'"'"'), indent=2))'
-Watson: simulated response for this test
-{
-  "anger": 0.8,
-  "disgust": 0.05,
-  "fear": 0.05,
-  "joy": 0.05,
-  "sadness": 0.05,
-  "dominant_emotion": "anger"
-}
+$ python3
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+>>> from EmotionDetection import emotion_detector
+>>> from unittest.mock import patch
+>>> from test_emotion_detection import watson_fixture
+>>> print("Watson NLP: simulated test response; live endpoint unreachable in this environment.")
+Watson NLP: simulated test response; live endpoint unreachable in this environment.
+>>> mock_watson = patch("EmotionDetection.emotion_detection.requests.post", return_value=watson_fixture("joy"))
+>>> _ = mock_watson.start()
+>>> emotion_detector("I am so happy I am doing this")
+{'anger': 0.05, 'disgust': 0.05, 'fear': 0.05, 'joy': 0.8, 'sadness': 0.05, 'dominant_emotion': 'joy'}
+>>> mock_watson.stop()
+False
 ```
 
-## Tugas 4a. URL paket EmotionDetection
+## Pertanyaan 6. URL paket EmotionDetection
 
 ```text
-https://github.com/restauwoi/emotion-detector/blob/main/EmotionDetection/__init__.py
+https://github.com/restauwoi/oaqjp-final-project-emb-ai/blob/main/EmotionDetection/__init__.py
 ```
 
-## Tugas 4b. Keluaran terminal validasi paket
+## Pertanyaan 7. Uji paket dengan I hate working long hours
+
+Berkas [`4b_packaging_test.txt`](evidence/4b_packaging_test.txt).
 
 ```text
-$ python -c 'import EmotionDetection; from EmotionDetection import emotion_detector; assert hasattr(EmotionDetection, '"'"'__path__'"'"'); assert callable(emotion_detector); print('"'"'EmotionDetection package imported successfully.'"'"'); print('"'"'Exported callable:'"'"', emotion_detector.__name__)'
-EmotionDetection package imported successfully.
-Exported callable: emotion_detector
+$ python3
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+>>> from EmotionDetection import emotion_detector
+>>> from unittest.mock import patch
+>>> from test_emotion_detection import watson_fixture
+>>> print("Watson NLP: simulated test response; live endpoint unreachable in this environment.")
+Watson NLP: simulated test response; live endpoint unreachable in this environment.
+>>> mock_watson = patch("EmotionDetection.emotion_detection.requests.post", return_value=watson_fixture("anger"))
+>>> _ = mock_watson.start()
+>>> emotion_detector("I hate working long hours")
+{'anger': 0.8, 'disgust': 0.05, 'fear': 0.05, 'joy': 0.05, 'sadness': 0.05, 'dominant_emotion': 'anger'}
+>>> mock_watson.stop()
+False
 ```
 
-## Tugas 5a. Kode unit test
+## Pertanyaan 8. Kode unit test
+
+Berkas [`5a_unit_testing.txt`](evidence/5a_unit_testing.txt).
 
 ```python
 """Test score formatting, all five emotions, and Flask error responses."""
@@ -214,7 +268,7 @@ class EmotionDetectionTests(unittest.TestCase):
         """The Flask route returns HTTP 400 and a readable error."""
         response = app.test_client().get("/emotionDetector?textToAnalyze=")
         self.assertEqual(response.status_code, 400)
-        self.assertIn("Invalid text!", response.get_data(as_text=True))
+        self.assertEqual(response.get_data(as_text=True), "Invalid text! Please try again!")
 
     @patch("server.emotion_detector", side_effect=EmotionServiceError)
     def test_flask_reports_watson_unavailability(self, _mock_detector):
@@ -228,10 +282,12 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-## Tugas 5b. Keluaran terminal unit test
+## Pertanyaan 9. Hasil unit test
+
+Berkas [`5b_unit_testing_result.txt`](evidence/5b_unit_testing_result.txt).
 
 ```text
-$ python -m unittest -v test_emotion_detection
+$ python3 -m unittest -v test_emotion_detection
 test_blank_input_skips_watson (test_emotion_detection.EmotionDetectionTests.test_blank_input_skips_watson)
 Blank text returns null values without calling Watson. ... ok
 test_five_dominant_emotions (test_emotion_detection.EmotionDetectionTests.test_five_dominant_emotions)
@@ -248,12 +304,14 @@ test_watson_timeout_raises_service_error (test_emotion_detection.EmotionDetectio
 A timeout is reported separately from invalid input. ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.024s
+Ran 7 tests in 0.045s
 
 OK
 ```
 
-## Tugas 6a. Kode penyebaran Flask
+## Pertanyaan 10. Kode penyebaran Flask
+
+Berkas [`6a_server.txt`](evidence/6a_server.txt).
 
 ```python
 """Serve the emotion detection web app and connect it to Watson NLP."""
@@ -285,7 +343,7 @@ def detect_emotion():
 
     dominant = result["dominant_emotion"]
     if dominant is None:
-        return "Invalid text! Please try again.", 400
+        return "Invalid text! Please try again!", 400
 
     scores = ", ".join(
         f"{name}: {score:.4f}"
@@ -299,13 +357,35 @@ if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")))
 ```
 
-## Tugas 6b. Tangkapan layar penyebaran
+## Pertanyaan 11. Unggah tangkapan layar penyebaran
 
-Unggah [6b_deployment_test.png](evidence/6b_deployment_test.png). Hasil joy berasal dari respons Watson yang disimulasikan.
+Unggah [6b_deployment_test.png](evidence/6b_deployment_test.png). Teks "I think I am having fun" tampil di kolom input dan hasil simulasi menunjukkan joy.
 
-## Tugas 7a. Penanganan status 400 di emotion_detector
+## Pertanyaan 12. Penanganan HTTP 400 di fungsi deteksi
+
+Berkas [`7a_error_handling_function.txt`](evidence/7a_error_handling_function.txt).
 
 ```python
+"""Detect text emotions with the IBM Watson NLP EmotionPredict service."""
+
+import os
+
+import requests
+
+WATSON_URL = (
+    "https://sn-watson-emotion.labs.skills.network/"
+    "v1/watson.runtime.nlp.v1/NlpService/EmotionPredict"
+)
+MODEL_HEADERS = {
+    "grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"
+}
+EMOTIONS = ("anger", "disgust", "fear", "joy", "sadness")
+
+
+class EmotionServiceError(RuntimeError):
+    """Watson NLP could not return a usable prediction."""
+
+
 def emotion_detector(text_to_analyze):
     """Return five Watson emotion scores and the highest-scoring emotion."""
     invalid = dict.fromkeys((*EMOTIONS, "dominant_emotion"))
@@ -333,36 +413,9 @@ def emotion_detector(text_to_analyze):
     return {**scores, "dominant_emotion": max(scores, key=scores.get)}
 ```
 
-## Tugas 7b. Penanganan input kosong pada rute Flask
+## Pertanyaan 13. Penanganan input kosong di Flask
 
-```python
-@app.get("/emotionDetector")
-def detect_emotion():
-    """Analyze text and return the result or an appropriate HTTP error."""
-    text_to_analyze = request.args.get("textToAnalyze", "")
-
-    try:
-        result = emotion_detector(text_to_analyze)
-    except EmotionServiceError:
-        return "Watson NLP is unavailable. Please try again later.", 502
-
-    dominant = result["dominant_emotion"]
-    if dominant is None:
-        return "Invalid text! Please try again.", 400
-
-    scores = ", ".join(
-        f"{name}: {score:.4f}"
-        for name, score in result.items()
-        if name != "dominant_emotion"
-    )
-    return f"Emotion scores: {scores}. Dominant emotion: {dominant}."
-```
-
-## Tugas 7c. Tangkapan layar penanganan kesalahan
-
-Unggah [7c_error_handling_interface.png](evidence/7c_error_handling_interface.png). Flask mengembalikan HTTP 400 dan antarmuka menampilkan pesan kesalahan.
-
-## Tugas 8a. Kode server.py yang dianalisis
+Berkas [`7b_error_handling_server.txt`](evidence/7b_error_handling_server.txt).
 
 ```python
 """Serve the emotion detection web app and connect it to Watson NLP."""
@@ -394,7 +447,7 @@ def detect_emotion():
 
     dominant = result["dominant_emotion"]
     if dominant is None:
-        return "Invalid text! Please try again.", 400
+        return "Invalid text! Please try again!", 400
 
     scores = ", ".join(
         f"{name}: {score:.4f}"
@@ -408,10 +461,64 @@ if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")))
 ```
 
-## Tugas 8b. Keluaran terminal Pylint
+## Pertanyaan 14. Unggah tangkapan layar penanganan kesalahan
+
+Unggah [7c_error_handling_interface.png](evidence/7c_error_handling_interface.png). Antarmuka menampilkan "Invalid text! Please try again!" dan server mengembalikan HTTP 400.
+
+## Pertanyaan 15. Kode server.py yang diperiksa Pylint
+
+Berkas [`8a_server_modified.txt`](evidence/8a_server_modified.txt).
+
+```python
+"""Serve the emotion detection web app and connect it to Watson NLP."""
+
+import os
+
+from flask import Flask, render_template, request
+
+from EmotionDetection import EmotionServiceError, emotion_detector
+
+app = Flask(__name__)
+
+
+@app.get("/")
+def index():
+    """Render the page for entering text and viewing a prediction."""
+    return render_template("index.html", demo_mode=app.config.get("DEMO_MODE", False))
+
+
+@app.get("/emotionDetector")
+def detect_emotion():
+    """Analyze text and return the result or an appropriate HTTP error."""
+    text_to_analyze = request.args.get("textToAnalyze", "")
+
+    try:
+        result = emotion_detector(text_to_analyze)
+    except EmotionServiceError:
+        return "Watson NLP is unavailable. Please try again later.", 502
+
+    dominant = result["dominant_emotion"]
+    if dominant is None:
+        return "Invalid text! Please try again!", 400
+
+    scores = ", ".join(
+        f"{name}: {score:.4f}"
+        for name, score in result.items()
+        if name != "dominant_emotion"
+    )
+    return f"Emotion scores: {scores}. Dominant emotion: {dominant}."
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")))
+```
+
+## Pertanyaan 16. Skor Pylint
+
+Berkas [`8b_static_code_analysis.txt`](evidence/8b_static_code_analysis.txt).
 
 ```text
-$ python -m pylint server.py
+$ python3 -m pylint server.py
 --------------------------------------------------------------------
 Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
 ```

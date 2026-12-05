@@ -81,7 +81,7 @@ class EmotionDetectionTests(unittest.TestCase):
         """The Flask route returns HTTP 400 and a readable error."""
         response = app.test_client().get("/emotionDetector?textToAnalyze=")
         self.assertEqual(response.status_code, 400)
-        self.assertIn("Invalid text!", response.get_data(as_text=True))
+        self.assertEqual(response.get_data(as_text=True), "Invalid text! Please try again!")
 
     @patch("server.emotion_detector", side_effect=EmotionServiceError)
     def test_flask_reports_watson_unavailability(self, _mock_detector):

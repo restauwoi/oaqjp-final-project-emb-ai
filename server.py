@@ -27,7 +27,7 @@ def detect_emotion():
 
     dominant = result["dominant_emotion"]
     if dominant is None:
-        return "Invalid text! Please try again.", 400
+        return "Invalid text! Please try again!", 400
 
     scores = ", ".join(
         f"{name}: {score:.4f}"

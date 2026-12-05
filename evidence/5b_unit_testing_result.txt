@@ -1,4 +1,4 @@
-$ python -m unittest -v test_emotion_detection
+$ python3 -m unittest -v test_emotion_detection
 test_blank_input_skips_watson (test_emotion_detection.EmotionDetectionTests.test_blank_input_skips_watson)
 Blank text returns null values without calling Watson. ... ok
 test_five_dominant_emotions (test_emotion_detection.EmotionDetectionTests.test_five_dominant_emotions)
@@ -15,6 +15,6 @@ test_watson_timeout_raises_service_error (test_emotion_detection.EmotionDetectio
 A timeout is reported separately from invalid input. ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.024s
+Ran 7 tests in 0.045s
 
 OK
