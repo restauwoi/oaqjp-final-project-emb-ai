@@ -1,0 +1,4 @@
+$ python -c 'from unittest.mock import patch; from test_emotion_detection import watson_fixture; from EmotionDetection.emotion_detection import emotion_detector; print('"'"'Watson: simulated response for this test'"'"'); test = patch('"'"'EmotionDetection.emotion_detection.requests.post'"'"', return_value=watson_fixture('"'"'joy'"'"')); test.start(); print('"'"'emotion_detector imported successfully'"'"'); print(emotion_detector('"'"'I think I am having fun'"'"')['"'"'dominant_emotion'"'"'])'
+Watson: simulated response for this test
+emotion_detector imported successfully
+joy

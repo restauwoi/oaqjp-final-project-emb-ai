@@ -1,0 +1,3 @@
+$ python -c 'import EmotionDetection; from EmotionDetection import emotion_detector; assert hasattr(EmotionDetection, '"'"'__path__'"'"'); assert callable(emotion_detector); print('"'"'EmotionDetection package imported successfully.'"'"'); print('"'"'Exported callable:'"'"', emotion_detector.__name__)'
+EmotionDetection package imported successfully.
+Exported callable: emotion_detector

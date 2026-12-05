@@ -1,0 +1,20 @@
+$ python -m unittest -v test_emotion_detection
+test_blank_input_skips_watson (test_emotion_detection.EmotionDetectionTests.test_blank_input_skips_watson)
+Blank text returns null values without calling Watson. ... ok
+test_five_dominant_emotions (test_emotion_detection.EmotionDetectionTests.test_five_dominant_emotions)
+Format each Watson category and send its expected request. ... ok
+test_flask_rejects_empty_input (test_emotion_detection.EmotionDetectionTests.test_flask_rejects_empty_input)
+The Flask route returns HTTP 400 and a readable error. ... ok
+test_flask_reports_watson_unavailability (test_emotion_detection.EmotionDetectionTests.test_flask_reports_watson_unavailability)
+An unavailable backend is surfaced as HTTP 502. ... ok
+test_flask_returns_successful_prediction (test_emotion_detection.EmotionDetectionTests.test_flask_returns_successful_prediction)
+The Flask route displays the model scores and dominant emotion. ... ok
+test_watson_bad_request_returns_empty_scores (test_emotion_detection.EmotionDetectionTests.test_watson_bad_request_returns_empty_scores)
+An HTTP 400 response produces the expected null-valued object. ... ok
+test_watson_timeout_raises_service_error (test_emotion_detection.EmotionDetectionTests.test_watson_timeout_raises_service_error)
+A timeout is reported separately from invalid input. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.024s
+
+OK

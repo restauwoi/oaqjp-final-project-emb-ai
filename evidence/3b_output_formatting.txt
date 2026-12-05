@@ -1,0 +1,10 @@
+$ python -c 'from unittest.mock import patch; from test_emotion_detection import watson_fixture; import json; from EmotionDetection import emotion_detector; print('"'"'Watson: simulated response for this test'"'"'); test = patch('"'"'EmotionDetection.emotion_detection.requests.post'"'"', return_value=watson_fixture('"'"'anger'"'"')); test.start(); print(json.dumps(emotion_detector('"'"'I am really mad about this'"'"'), indent=2))'
+Watson: simulated response for this test
+{
+  "anger": 0.8,
+  "disgust": 0.05,
+  "fear": 0.05,
+  "joy": 0.05,
+  "sadness": 0.05,
+  "dominant_emotion": "anger"
+}
